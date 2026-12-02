@@ -244,7 +244,7 @@ export default function TuyenDungView({ jobs, people, locations }: { jobs: Job[]
           <div className={s.jh}>
             <div>
               <p {...rv('jk', s.kick)}>Vị trí đang mở</p>
-              <h2 id="t-jb" {...rv('jt')} style={v({ '--d': '.1s' })}>{n ? `${n} chỗ đang chờ người phù hợp` : 'Những chỗ đang chờ người phù hợp'}</h2>
+              <h2 id="t-jb" {...rv('jt')} style={v({ '--d': '.1s' })}>{n ? `${n} vị trí đang chờ người phù hợp` : 'Những vị trí đang chờ người phù hợp'}</h2>
             </div>
             {n > 0 && (
               <div {...rv('jf', s.flt)} role="group" aria-label="Lọc theo khối việc" style={v({ '--d': '.2s' })}>
