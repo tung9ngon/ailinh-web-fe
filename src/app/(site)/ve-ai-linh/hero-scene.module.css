@@ -1,0 +1,83 @@
+/* Cảnh động hero Về Ái Linh. Mọi lớp theo giờ dùng chung chu kỳ --t:
+   0–25% sáng · 35–47% chiều · 58–88% tối · 88–100% rạng đông.
+   Giá trị opacity gốc (khi không chạy animation) là cảnh chạng vạng đã lên đèn. */
+.scene{--t:40s;
+ --w:max(100%,calc(var(--h)*2.06)); /* bề ngang ảnh nhà: ảnh 3229×1381, cao ~88% hero */
+ position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.scene>*{position:absolute}
+.scene i{position:absolute;display:block}
+
+/* trời */
+.sky{inset:0}
+.day{background:linear-gradient(#2f7fc4,#6fb0e2 42%,#b9dcf0 68%,#e6f0f2 82%)}
+.dusk{background:radial-gradient(60% 46% at 30% 74%,rgba(255,214,140,.95),rgba(255,160,96,.5) 45%,transparent 75%),linear-gradient(#33416f,#7d6a92 30%,#d98b7c 54%,#f6b27c 74%);animation:dusk var(--t) linear infinite}
+.night{background:linear-gradient(#060b1d,#0e1936 45%,#223358 78%);opacity:.35;animation:night var(--t) linear infinite}
+.stars{inset:0 0 35%;background:
+ radial-gradient(1px 1px at 22px 34px,#fff,transparent 1.6px),radial-gradient(1.2px 1.2px at 140px 96px,#dfe8ff,transparent 1.8px),
+ radial-gradient(1px 1px at 251px 22px,#fff,transparent 1.6px),radial-gradient(.8px .8px at 88px 171px,#cfdcff,transparent 1.4px),
+ radial-gradient(1.4px 1.4px at 318px 148px,#fff,transparent 2px),radial-gradient(.8px .8px at 196px 214px,#fff,transparent 1.4px);
+ background-size:367px 241px;opacity:.75;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+@keyframes dusk{0%,25%{opacity:0}36%,94%{opacity:1}100%{opacity:0}}
+@keyframes night{0%,46%{opacity:0}58%,88%{opacity:1}95%,100%{opacity:0}}
+
+/* mây: dải ảnh nối liền mép, chạy đúng một ô rồi lặp */
+.clouds{left:0;width:max(200%,calc(var(--h)*5));aspect-ratio:9/1;animation:drift 110s linear infinite}
+.clouds i{inset:0;background:url(/img/ve-ai-linh/may-ngay.webp) 0 0/50% 100% repeat-x;animation:cDay var(--t) linear infinite;opacity:0}
+.clouds .cDusk{background-image:url(/img/ve-ai-linh/may-chieu.webp);animation-name:cDusk;opacity:.6}
+.near{top:8%}
+.far{top:2%;width:max(200%,calc(var(--h)*3));opacity:.55;animation-duration:190s;animation-delay:-60s}
+@keyframes drift{to{transform:translateX(-50%)}}
+@keyframes cDay{0%,26%{opacity:1}38%,94%{opacity:0}100%{opacity:1}}
+@keyframes cDusk{0%,25%{opacity:0}35%,46%{opacity:1}60%,88%{opacity:.16}94%{opacity:.9}100%{opacity:0}}
+
+/* toà nhà. Không dùng transform ở .box: lớp đèn phải cộng sáng trực tiếp lên trời phía sau */
+.box{bottom:0;left:calc((100% - var(--w))*var(--x,.3));width:var(--w);max-width:none;height:auto;aspect-ratio:3229/1381}
+.bNight{opacity:.6;animation:night var(--t) linear infinite}
+.golden{inset:0;background:linear-gradient(100deg,#ffb45c,#e2734a 60%,#7b5a86);mix-blend-mode:soft-light;opacity:.5;animation:golden var(--t) linear infinite}
+@keyframes golden{0%,24%{opacity:0}36%,46%{opacity:.7}60%,88%{opacity:0}94%{opacity:.6}100%{opacity:0}}
+
+/* đèn: một ảnh ánh sáng nền đen, cắt theo tầng để bật lần lượt */
+.lights{mix-blend-mode:screen;mix-blend-mode:plus-lighter}
+.lights img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-mask:linear-gradient(90deg,transparent 41%,#000 48%);mask:linear-gradient(90deg,transparent 41%,#000 48%);animation:on5 var(--t) linear infinite}
+.lights .lamp{mix-blend-mode:plus-lighter;-webkit-mask:linear-gradient(90deg,#000 41%,transparent 48%);mask:linear-gradient(90deg,#000 41%,transparent 48%);animation-name:lamp}
+.lights .lobby{clip-path:inset(62.9% 0 0 0);animation-name:lobby}
+.lights .sign{clip-path:inset(58.5% 0 37.1% 0);animation-name:sign}
+.lights .f2{clip-path:inset(50.75% 0 41.5% 0);animation-name:on2}
+.lights .f3{clip-path:inset(38.4% 0 49.25% 0);animation-name:on3}
+.lights .f4{clip-path:inset(25.85% 0 61.6% 0);animation-name:on4}
+.lights .f5{clip-path:inset(0 0 74.15% 0)}
+@keyframes lobby{0%,37%{opacity:0}39%,46%{opacity:.5}57%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes on2{0%,40%{opacity:0}41%,46%{opacity:.6}57%,94%{opacity:1}95%,100%{opacity:0}}
+@keyframes on3{0%,43%{opacity:0}44%,46%{opacity:.6}57%,72%{opacity:1}73%,77%{opacity:.35}78%,93%{opacity:1}94%,100%{opacity:0}}
+@keyframes on4{0%,46%{opacity:0}47%{opacity:.65}57%,82%{opacity:1}83%,91%{opacity:.4}92%,100%{opacity:0}}
+@keyframes on5{0%,49%{opacity:0}50%{opacity:.7}57%,66%{opacity:1}67%,70%{opacity:.3}71%,89%{opacity:1}90%,100%{opacity:0}}
+@keyframes sign{0%,44.9%{opacity:0}45%{opacity:.8}45.3%{opacity:.15}45.7%{opacity:.9}46%{opacity:.4}46.4%,95%{opacity:1}96%,100%{opacity:0}}
+@keyframes lamp{0%,47.4%{opacity:0}47.6%{opacity:.6}47.9%{opacity:.2}49.5%,94%{opacity:1}95%,100%{opacity:0}}
+
+/* xe: cùng tốc độ, lệch giờ nên không vượt xuyên nhau. Làn xa chạy ngược chiều (lật cả làn) */
+.lane{position:absolute;inset:0}
+.laneFar{--cw:15.65%;--gy:11.9%;--k:.624;transform:scaleX(-1)}
+.laneNear{--cw:19.66%;--gy:6.2%;--k:.784}
+.run{position:absolute;inset:0;animation:run 24s linear infinite;pointer-events:none}
+.car{position:absolute;left:0;bottom:calc(var(--gy) - var(--sh)*var(--k));width:var(--cw)}
+.car img{display:block;width:100%;height:auto;animation:carDim var(--t) linear infinite}
+.sedan{--sh:1.52%}.suv{--sh:1.41%}
+.laneNear .suv{animation-delay:-12s}
+.laneFar .sedan{animation-delay:-19s}
+.laneFar .suv{animation-delay:-7s}
+@keyframes run{0%{transform:translateX(-26%)}42%,100%{transform:translateX(126%)}}
+@keyframes carDim{0%,30%{filter:brightness(1)}44%{filter:brightness(.78) sepia(.18)}58%,88%{filter:brightness(.3) saturate(.8)}100%{filter:brightness(1)}}
+.beam,.tail{mix-blend-mode:screen;animation:beam var(--t) linear infinite;opacity:0}
+.beam{left:84%;bottom:-16%;width:120%;height:100%;background:
+ radial-gradient(3.4% 9% at 12% 60%,#fff,rgba(255,246,220,.85) 40%,transparent),
+ radial-gradient(11% 30% at 12% 60%,rgba(255,236,196,.6),transparent),
+ radial-gradient(48% 17% at 50% 80%,rgba(255,232,184,.5),transparent)}
+.tail{right:84%;bottom:8%;width:34%;height:66%;background:radial-gradient(26% 20% at 72% 46%,rgba(255,60,50,.95),rgba(255,20,20,.35) 55%,transparent),radial-gradient(38% 10% at 60% 88%,rgba(255,30,30,.35),transparent)}
+@keyframes beam{0%,43%{opacity:0}47%,92%{opacity:1}96%,100%{opacity:0}}
+
+/* màn dọc và gần vuông: nhà nằm trọn bề ngang phía dưới, chữ ở khoảng trời phía trên */
+@media(max-aspect-ratio:3/2){
+ .scene{--w:max(100%,min(212%,calc(var(--h)*1.45)));--x:.77}
+ .near{top:24%}.far{top:12%}
+}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.road{display:none}}

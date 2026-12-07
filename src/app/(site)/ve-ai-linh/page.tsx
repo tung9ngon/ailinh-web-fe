@@ -4,6 +4,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { getLeaders, getSite, pageMetadata, type Brand } from '@/lib/content';
 import { href } from '@/lib/pages';
 import { BRAND_LOOK, BRAND_LOOK_DEFAULT, HERO_BRAND, NUMS, ROLES, toPlaces } from './data';
+import HeroScene from './HeroScene';
 import Leaders from './Leaders';
 import NetMap from './NetMap';
 import Planks from './Planks';
@@ -38,7 +39,7 @@ export default async function VeAiLinh() {
   return (
     <RevealRoot>
       <section className={s.hero} id="top">
-        <Image src="/img/ailinh-toa-nha.jpg" alt="Toà nhà showroom Ái Linh tại Bắc Ninh về đêm" fill sizes="100vw" priority />
+        <HeroScene />
         <div className={s.in}>
           <p className={s.kick}>Về Ái Linh</p>
           <h1>
