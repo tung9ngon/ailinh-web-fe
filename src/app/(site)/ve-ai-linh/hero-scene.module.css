@@ -1,4 +1,4 @@
-/* Cảnh động hero Về Ái Linh. Mọi lớp theo giờ dùng chung chu kỳ --t:
+/* Cảnh động hero Về Ái Linh, Liên hệ (section ngoài đặt --h = chiều cao hero). Mọi lớp theo giờ dùng chung chu kỳ --t:
    0–25% sáng · 35–47% chiều · 58–88% tối · 88–100% rạng đông.
    Giá trị opacity gốc (khi không chạy animation) là cảnh chạng vạng đã lên đèn. */
 .scene{--t:40s;
@@ -54,25 +54,24 @@
 @keyframes sign{0%,44.9%{opacity:0}45%{opacity:.8}45.3%{opacity:.15}45.7%{opacity:.9}46%{opacity:.4}46.4%,95%{opacity:1}96%,100%{opacity:0}}
 @keyframes lamp{0%,47.4%{opacity:0}47.6%{opacity:.6}47.9%{opacity:.2}49.5%,94%{opacity:1}95%,100%{opacity:0}}
 
-/* xe: cùng tốc độ, lệch giờ nên không vượt xuyên nhau. Làn xa chạy ngược chiều (lật cả làn) */
+/* xe: trong một làn cùng tốc độ nên không vượt xuyên nhau. Làn xa chạy ngược chiều (lật cả làn).
+   --u: bề ngang 1 cm xe theo % bề ngang ảnh nhà; --gy: đáy ảnh xe (dưới vệt bánh 16 cm) */
 .lane{position:absolute;inset:0}
-.laneFar{--cw:15.65%;--gy:11.9%;--k:.624;transform:scaleX(-1)}
-.laneNear{--cw:19.66%;--gy:6.2%;--k:.784}
-.run{position:absolute;inset:0;animation:run 24s linear infinite;pointer-events:none}
-.car{position:absolute;left:0;bottom:calc(var(--gy) - var(--sh)*var(--k));width:var(--cw)}
-.car img{display:block;width:100%;height:auto;animation:carDim var(--t) linear infinite}
-.sedan{--sh:1.52%}.suv{--sh:1.41%}
-.laneNear .suv{animation-delay:-12s}
-.laneFar .sedan{animation-delay:-19s}
-.laneFar .suv{animation-delay:-7s}
-@keyframes run{0%{transform:translateX(-26%)}42%,100%{transform:translateX(126%)}}
-@keyframes carDim{0%,30%{filter:brightness(1)}44%{filter:brightness(.78) sepia(.18)}58%,88%{filter:brightness(.3) saturate(.8)}100%{filter:brightness(1)}}
+.laneFar{--u:.029%;--gy:10.8%;--loop:24s;transform:scaleX(-1)}
+.laneNear{--u:.0364%;--gy:4.8%;--loop:21s}
+.run{position:absolute;inset:0;animation:run var(--loop) linear infinite;pointer-events:none}
+.car{position:absolute;left:0;bottom:var(--gy)}
+.car img{display:block;width:100%;height:auto}
+.car .carNight{position:absolute;inset:0;opacity:0;animation:carNight var(--t) linear infinite}
+.sedan{width:calc(var(--u)*608)}.suv{width:calc(var(--u)*586)}.gt{width:calc(var(--u)*572)}
+@keyframes run{0%{transform:translateX(-26%)}50%,100%{transform:translateX(126%)}}
+@keyframes carNight{0%,40%{opacity:0}52%,90%{opacity:1}97%,100%{opacity:0}}
 .beam,.tail{mix-blend-mode:screen;animation:beam var(--t) linear infinite;opacity:0}
-.beam{left:84%;bottom:-16%;width:120%;height:100%;background:
- radial-gradient(3.4% 9% at 12% 60%,#fff,rgba(255,246,220,.85) 40%,transparent),
- radial-gradient(11% 30% at 12% 60%,rgba(255,236,196,.6),transparent),
- radial-gradient(48% 17% at 50% 80%,rgba(255,232,184,.5),transparent)}
-.tail{right:84%;bottom:8%;width:34%;height:66%;background:radial-gradient(26% 20% at 72% 46%,rgba(255,60,50,.95),rgba(255,20,20,.35) 55%,transparent),radial-gradient(38% 10% at 60% 88%,rgba(255,30,30,.35),transparent)}
+.beam{left:76%;bottom:-16%;width:120%;height:110%;background:
+ radial-gradient(7% 20% at 12% 40%,rgba(255,246,224,.9),rgba(255,236,196,.35) 45%,transparent),
+ radial-gradient(44% 13% at 52% 77%,rgba(255,238,204,.62),transparent)}
+.gt .beam{bottom:-24%}
+.tail{right:78%;bottom:0;width:34%;height:90%;background:radial-gradient(26% 24% at 68% 46%,rgba(255,50,40,.7),rgba(255,20,20,.25) 55%,transparent),radial-gradient(44% 9% at 56% 90%,rgba(255,30,30,.45),transparent)}
 @keyframes beam{0%,43%{opacity:0}47%,92%{opacity:1}96%,100%{opacity:0}}
 
 /* màn dọc và gần vuông: nhà nằm trọn bề ngang phía dưới, chữ ở khoảng trời phía trên */

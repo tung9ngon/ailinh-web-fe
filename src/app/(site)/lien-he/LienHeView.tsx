@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { useReveal } from '@/lib/useReveal';
+import HeroScene from '../ve-ai-linh/HeroScene';
 import CallbackForm, { NEEDS } from './CallbackForm';
 import type { Location, SiteSettings } from '@/lib/content';
 import { channels, contactOf, whoOf, type Icon } from './data';
@@ -85,7 +86,7 @@ export default function LienHeView({ settings, locations }: { settings: SiteSett
   return (
     <main className={s.page} ref={root}>
       <section className={s.hero} id="top">
-        <Image src="/img/ailinh-toa-nha.jpg" alt="Toà nhà Ái Linh One-Stop Shopping Center tại Bắc Ninh về đêm" fill sizes="100vw" priority />
+        <HeroScene />
         <div className={s.in}>
           <div>
             <p className={s.kick}>Liên hệ</p>
