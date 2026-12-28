@@ -16,6 +16,11 @@ export function Field({ label, error, hint, children, full }: { label: string; e
   );
 }
 
+/** Đếm ký tự, đỏ khi vượt */
+export function Counter({ v, max }: { v: string; max: number }) {
+  return <span className={`${s.count} ${v.length > max ? s.over : ''}`}>{v.length}/{max}</span>;
+}
+
 export const inv = (e?: string) => (e ? s.invalid : '');
 
 /** Đầu trang khi tài khoản không có quyền (BE trả 403 ở lần tải đầu) */

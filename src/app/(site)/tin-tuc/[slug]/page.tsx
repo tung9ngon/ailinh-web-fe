@@ -18,10 +18,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await getArticle((await params).slug);
   if (!a) return { title: 'Tin tức' };
+  // SEO nhập ở quản trị; ô nào trống thì dùng tiêu đề, tóm tắt, ảnh bìa của bài
+  const { title, description = a.excerpt, og_image } = a.seo ?? {};
+  const images = og_image ? [og_image] : a.cover ? [{ url: a.cover.src, alt: a.cover.alt }] : undefined;
   return {
-    title: a.title,
-    description: a.excerpt,
-    openGraph: { title: a.title, description: a.excerpt, type: 'article', images: a.cover ? [{ url: a.cover.src, alt: a.cover.alt }] : undefined },
+    title: title ? { absolute: title } : a.title,
+    description,
+    openGraph: { title: title ?? a.title, description, type: 'article', images },
   };
 }
 

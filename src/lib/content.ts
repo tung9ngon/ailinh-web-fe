@@ -17,6 +17,8 @@ async function get<T>(path: string): Promise<T | null> {
 
 export type ArticleCategory = 'tin-ai-linh' | 'su-kien' | 'cam-nang' | 'khuyen-mai' | 'noi-bo';
 
+export type Seo = { title?: string; description?: string; og_image?: string };
+
 export type Article = {
   slug: string;
   category: ArticleCategory;
@@ -30,6 +32,7 @@ export type Article = {
   published_at: string;
   event: { start: string; end: string | null; where: string | null; audience: string | null; capacity: number | null; registration_open: boolean; partner?: boolean } | null;
   link: { page: string; label: string } | null;
+  seo?: Seo | null;
 };
 
 export type Job = {
@@ -111,7 +114,7 @@ export type SitePage = {
   _id: string;
   name: string;
   status: 'built' | 'coming_soon';
-  seo?: { title?: string; description?: string; og_image?: string } | null;
+  seo?: Seo | null;
 };
 
 export type Brand = {

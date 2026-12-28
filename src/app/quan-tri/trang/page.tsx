@@ -2,15 +2,11 @@
 import { useState, type FormEvent } from 'react';
 import { api } from '../api';
 import s from '../admin.module.css';
-import { failMessage, Field, Forbidden, inv, Notes, useLoad } from '../kit';
+import { Counter, failMessage, Field, Forbidden, inv, Notes, useLoad } from '../kit';
 import { PAGE_STATUS, savedMessage } from '../ui';
 
 type Page = { _id: string; name: string; menu: string | null; order: number; status: 'built' | 'coming_soon'; seo?: { title?: string; description?: string; og_image?: string } };
 type Form = { status: string; title: string; description: string; og_image: string };
-
-function Counter({ v, max }: { v: string; max: number }) {
-  return <span className={`${s.count} ${v.length > max ? s.over : ''}`}>{v.length}/{max}</span>;
-}
 
 export default function Trang() {
   const { data, forbidden, err: loadErr, reload } = useLoad<{ items: Page[] }>('/trang');
