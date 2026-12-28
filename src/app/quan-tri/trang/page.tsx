@@ -1,5 +1,6 @@
 'use client';
 import { useState, type FormEvent } from 'react';
+import { getPage } from '@/lib/pages';
 import { api } from '../api';
 import s from '../admin.module.css';
 import { Counter, failMessage, Field, Forbidden, inv, Notes, useLoad } from '../kit';
@@ -53,7 +54,8 @@ export default function Trang() {
         <table className={s.table}>
           <thead><tr><th>Trang</th><th>Đường dẫn</th><th>Trạng thái</th><th>Tiêu đề Google</th><th>Mô tả Google</th></tr></thead>
           <tbody>
-            {data?.items.map((p) => (
+            {/* DB còn bản ghi của trang đã bỏ (vd khach-hang-uu-tien) – chỉ hiện trang đang có */}
+            {data?.items.filter((p) => getPage(p._id)).map((p) => (
               <tr key={p._id}>
                 <td><a href="#sua" onClick={(e) => { e.preventDefault(); open(p); }}>{p.name}</a></td>
                 <td className={`${s.mono} ${s.muted}`}>/{p._id === 'trang-chu' ? '' : p._id}</td>

@@ -100,7 +100,7 @@ export default async function KhuyenMai() {
         <div className={c('in')}>
           <div className={c('sec-h')}>
             <div><p className={c('kick rv')} data-rv>Chương trình 03 – 04 · Khách hàng</p><h2 id="t-kh" className={c('rv')} data-rv style={d('.08s')}>Ưu đãi dành riêng cho từng khách hàng</h2></div>
-            <p className={c('lead rv')} data-rv style={d('.14s')}>Khách hàng ưu tiên và Chương trình khuyến mại dùng chung một chương trình thành viên. Voucher được gửi tặng trực tiếp, không cần đăng ký.</p>
+            <p className={c('lead rv')} data-rv style={d('.14s')}>Voucher được gửi tặng trực tiếp, không cần đăng ký.</p>
           </div>
           <div className={c('kg')}>
             {N && <article className={c('on5 rv')} data-rv>
@@ -135,7 +135,7 @@ export default async function KhuyenMai() {
                   <div className={c('sk y')}><i><span>+</span></i>Cộng thêm với chương trình khác</div>
                 </article></div>
               </div>
-              <div className={c('vnote rv')} data-rv><span>Ái Linh gửi tặng voucher theo danh sách khách hàng từng đợt. Mệnh giá và hạn dùng ghi trên từng voucher.</span><Link href={href('khach-hang-uu-tien')}>Chương trình Khách hàng ưu tiên →</Link></div>
+              <div className={c('vnote rv')} data-rv><span>Ái Linh gửi tặng voucher theo danh sách khách hàng từng đợt. Mệnh giá và hạn dùng ghi trên từng voucher.</span></div>
             </div>
           </div>
         </div>

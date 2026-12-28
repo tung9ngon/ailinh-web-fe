@@ -340,7 +340,6 @@ export default function PortalView() {
               <ul className={s.perks}>
                 {VIP.perks.map((p, k) => <li key={p} style={{ '--k': k } as CSSProperties}>{p}</li>)}
               </ul>
-              <Link className={s.vipCta} href={href('khach-hang-uu-tien')}>{VIP.cta} <i>→</i></Link>
             </aside>
           </div>
 

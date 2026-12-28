@@ -26,7 +26,7 @@
 .find button:hover{background:#FF2D36;transform:translateX(2px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .line{margin-top:22px;height:1px;background:linear-gradient(90deg,#E31B23,rgba(255,255,255,.55) 30%,rgba(255,255,255,.2))}
-.cards{margin-top:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.cards{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:linear-gradient(160deg,rgba(46,39,34,.62),rgba(24,20,18,.58));-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%);border-radius:8px;padding:12px 14px;min-height:68px;box-shadow:inset 0 0 0 1px rgba(243,238,231,.14),inset 0 1px 0 rgba(255,255,255,.08);transition:background .4s,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
 .card::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-18deg);transition:left .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .card:hover{background:linear-gradient(160deg,#E31B23,#A50F17);transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 20px 34px -14px rgba(227,27,35,.65);color:#fff}
@@ -48,7 +48,6 @@
  .title{white-space:normal;font-size:clamp(26px,7vw,40px);max-width:22ch;text-wrap:balance}
  .find{width:100%;min-width:0;margin-top:22px}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .cards .card:last-child{grid-column:1/-1}
  .dots{top:auto;bottom:auto;right:16px;top:118px;transform:none;flex-direction:row;gap:8px}
  .dots button{width:40px;height:40px;font-size:12px}
 }

@@ -27,7 +27,6 @@ const NAV: { group: string; items: NavItem[] }[] = [
   {
     group: 'Chính sách',
     items: [
-      { href: '/quan-tri/hang-thanh-vien', label: 'Hạng thành viên', roles: ['editor'] },
       { href: '/quan-tri/khuyen-mai', label: 'Khuyến mại', roles: ['editor'] },
     ],
   },
