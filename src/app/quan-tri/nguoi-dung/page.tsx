@@ -42,7 +42,7 @@ export default function NguoiDung() {
       <div className={s.head}>
         <div>
           <h1>Tài khoản</h1>
-          <p className={s.sub}>Quản trị: toàn quyền (gồm thương hiệu, điểm đến, cài đặt site) · Biên tập: bài viết, banner, trang, hạng thành viên, khuyến mại · Kinh doanh: phiếu khách · Nhân sự: ứng tuyển, việc làm, người.</p>
+          <p className={s.sub}>Quản trị: toàn quyền (gồm thương hiệu, điểm đến, cài đặt site) · Biên tập: bài viết, banner, trang, khuyến mại · Kinh doanh: phiếu khách · Nhân sự: ứng tuyển, việc làm, người.</p>
         </div>
       </div>
       {msg && <div className={`${s.note} ${s.okNote}`} role="status">{msg}</div>}

@@ -6,7 +6,6 @@ export const PAGES = [
   { id: 'trang-chu', name: 'Trang chủ' },
   { id: 've-ai-linh', name: 'Về Ái Linh', menu: 'l' },
   { id: 'san-pham', name: 'Sản phẩm', menu: 'l' },
-  { id: 'khach-hang-uu-tien', name: 'Khách hàng ưu tiên', menu: 'l' },
   { id: 'tin-tuc', name: 'Tin tức', menu: 'r' },
   { id: 'tuyen-dung', name: 'Tuyển dụng', menu: 'r' },
   { id: 'lien-he', name: 'Liên hệ', menu: 'r' },
@@ -19,7 +18,7 @@ export const PAGES = [
 export type PageId = (typeof PAGES)[number]['id'];
 
 /** Trang đã dựng trên bản Next.js. Trang chưa có thì link về /dang-xay-dung/<id> (thay dang-xay-dung.html). */
-export const BUILT: ReadonlySet<PageId> = new Set<PageId>(['trang-chu', 've-ai-linh', 'san-pham', 'khach-hang-uu-tien', 'tin-tuc', 'tuyen-dung', 'lien-he', 'cong-doi-tac', 'dang-ky-mau-vat', 'khuyen-mai']);
+export const BUILT: ReadonlySet<PageId> = new Set<PageId>(['trang-chu', 've-ai-linh', 'san-pham', 'tin-tuc', 'tuyen-dung', 'lien-he', 'cong-doi-tac', 'dang-ky-mau-vat', 'khuyen-mai']);
 
 export const getPage = (id: string) => PAGES.find((p) => p.id === id);
 

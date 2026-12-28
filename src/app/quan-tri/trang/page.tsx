@@ -1,16 +1,13 @@
 'use client';
 import { useState, type FormEvent } from 'react';
+import { getPage } from '@/lib/pages';
 import { api } from '../api';
 import s from '../admin.module.css';
-import { failMessage, Field, Forbidden, inv, Notes, useLoad } from '../kit';
+import { Counter, failMessage, Field, Forbidden, inv, Notes, useLoad } from '../kit';
 import { PAGE_STATUS, savedMessage } from '../ui';
 
 type Page = { _id: string; name: string; menu: string | null; order: number; status: 'built' | 'coming_soon'; seo?: { title?: string; description?: string; og_image?: string } };
 type Form = { status: string; title: string; description: string; og_image: string };
-
-function Counter({ v, max }: { v: string; max: number }) {
-  return <span className={`${s.count} ${v.length > max ? s.over : ''}`}>{v.length}/{max}</span>;
-}
 
 export default function Trang() {
   const { data, forbidden, err: loadErr, reload } = useLoad<{ items: Page[] }>('/trang');
@@ -57,7 +54,8 @@ export default function Trang() {
         <table className={s.table}>
           <thead><tr><th>Trang</th><th>Đường dẫn</th><th>Trạng thái</th><th>Tiêu đề Google</th><th>Mô tả Google</th></tr></thead>
           <tbody>
-            {data?.items.map((p) => (
+            {/* DB còn bản ghi của trang đã bỏ (vd khach-hang-uu-tien) – chỉ hiện trang đang có */}
+            {data?.items.filter((p) => getPage(p._id)).map((p) => (
               <tr key={p._id}>
                 <td><a href="#sua" onClick={(e) => { e.preventDefault(); open(p); }}>{p.name}</a></td>
                 <td className={`${s.mono} ${s.muted}`}>/{p._id === 'trang-chu' ? '' : p._id}</td>

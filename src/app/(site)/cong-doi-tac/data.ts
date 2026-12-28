@@ -34,7 +34,6 @@ export const VIP = {
     'Ưu đãi khuyến mại dành riêng cho thành viên',
     'Kinh doanh đồng hành, lập báo giá cho từng đơn',
   ],
-  cta: 'Xem quyền lợi thành viên',
 };
 
 export const NEED = {

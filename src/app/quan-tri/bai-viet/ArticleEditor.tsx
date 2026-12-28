@@ -6,6 +6,7 @@ import { PAGES } from '@/lib/pages';
 import { api } from '../api';
 import s from '../admin.module.css';
 import ImageField, { type Img } from '../ImageField';
+import { Counter, Field, inv as invalid, nn } from '../kit';
 import { ARTICLE_STATUS, CAT_LABEL, fromLocalInput, lines, savedMessage, slugify, SWATCHES, toLocalInput } from '../ui';
 
 type BlockType = 'p' | 'h' | 'quote' | 'list' | 'img';
@@ -18,10 +19,12 @@ const EMPTY_EV: Ev = { start: '', end: '', where: '', audience: '', capacity: ''
 type Form = {
   slug: string; category: string; title: string; excerpt: string; body: Block[]; cover: Img | null; swatch: string;
   featured: boolean; read_minutes: string; status: string; published_at: string; hasEvent: boolean; ev: Ev; linkPage: string; linkLabel: string;
+  seoTitle: string; seoDesc: string; seoImg: string;
 };
 const EMPTY: Form = {
   slug: '', category: 'tin-ai-linh', title: '', excerpt: '', body: [{ type: 'p', text: '', src: '' }], cover: null, swatch: '',
   featured: false, read_minutes: '', status: 'draft', published_at: '', hasEvent: false, ev: EMPTY_EV, linkPage: '', linkLabel: '',
+  seoTitle: '', seoDesc: '', seoImg: '',
 };
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -37,6 +40,7 @@ function fromApi(a: any): Form {
       registration_open: a.event.registration_open !== false, partner: !!a.event.partner,
     } : EMPTY_EV,
     linkPage: a.link?.page ?? '', linkLabel: a.link?.label ?? '',
+    seoTitle: a.seo?.title ?? '', seoDesc: a.seo?.description ?? '', seoImg: a.seo?.og_image ?? '',
   };
 }
 
@@ -60,6 +64,7 @@ function toApi(f: Form) {
       registration_open: f.ev.registration_open, partner: f.ev.partner,
     } : null,
     link: f.linkPage ? { page: f.linkPage, label: f.linkLabel } : null,
+    seo: { title: nn(f.seoTitle), description: nn(f.seoDesc), og_image: nn(f.seoImg) },
   };
 }
 
@@ -185,6 +190,20 @@ export default function ArticleEditor({ slug }: { slug?: string }) {
               ))}
             </div>
             <E k="body" />
+          </section>
+
+          <section className={s.card}>
+            <h2>SEO – hiển thị trên Google và khi chia sẻ link</h2>
+            <Field label="Tiêu đề trên Google (đầy đủ, bỏ trống = tiêu đề bài)" hint={<Counter v={f.seoTitle} max={70} />}>
+              <input className={`${s.input} ${invalid(errs.seo)}`} value={f.seoTitle} placeholder={f.title && `Ái Linh – ${f.title}`} onChange={(e) => set('seoTitle', e.target.value)} />
+            </Field>
+            <Field label="Mô tả trên Google (bỏ trống = tóm tắt)" hint={<Counter v={f.seoDesc} max={170} />}>
+              <textarea className={`${s.textarea} ${invalid(errs.seo)}`} value={f.seoDesc} placeholder={f.excerpt} onChange={(e) => set('seoDesc', e.target.value)} />
+            </Field>
+            <Field label="Ảnh chia sẻ mạng xã hội (bỏ trống = ảnh bìa)" hint="Đường dẫn /img/… hoặc /uploads/…">
+              <input className={`${s.input} ${invalid(errs.seo)}`} value={f.seoImg} placeholder={f.cover?.src || '/img/…'} onChange={(e) => set('seoImg', e.target.value)} />
+            </Field>
+            <E k="seo" />
           </section>
 
           {f.category === 'su-kien' && (

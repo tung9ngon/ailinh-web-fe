@@ -17,6 +17,8 @@ async function get<T>(path: string): Promise<T | null> {
 
 export type ArticleCategory = 'tin-ai-linh' | 'su-kien' | 'cam-nang' | 'khuyen-mai' | 'noi-bo';
 
+export type Seo = { title?: string; description?: string; og_image?: string };
+
 export type Article = {
   slug: string;
   category: ArticleCategory;
@@ -30,6 +32,7 @@ export type Article = {
   published_at: string;
   event: { start: string; end: string | null; where: string | null; audience: string | null; capacity: number | null; registration_open: boolean; partner?: boolean } | null;
   link: { page: string; label: string } | null;
+  seo?: Seo | null;
 };
 
 export type Job = {
@@ -111,7 +114,7 @@ export type SitePage = {
   _id: string;
   name: string;
   status: 'built' | 'coming_soon';
-  seo?: { title?: string; description?: string; og_image?: string } | null;
+  seo?: Seo | null;
 };
 
 export type Brand = {
@@ -136,18 +139,6 @@ export type Banner = {
 
 export type Leader = Person & { cutout: { src: string; w: number; h: number } | null };
 
-export type TierCode = 'silver' | 'gold' | 'ruby' | 'platinum' | 'diamond';
-export type Tier = {
-  code: TierCode;
-  name: string;
-  order: number;
-  threshold_goods_vnd: number;
-  threshold_accessory_vnd: number;
-  discount_material_pct: number;
-  discount_noline_pct: number;
-  discount_accessory_pct: number;
-};
-
 export type Promotion = {
   slug: string;
   title: string;
@@ -163,11 +154,6 @@ export type Promotion = {
 export const getSite = () => get<Site>('/api/site');
 export const getBanners = async () => (await get<{ items: Banner[] }>('/api/banner?placement=home_hero'))?.items ?? null;
 export const getLeaders = async () => (await get<{ items: Leader[] }>('/api/nguoi?kind=leader'))?.items ?? null;
-/** null nếu lỗi hoặc thiếu hạng – máy tính hạng không được tính với dữ liệu thiếu */
-export const getTiers = async () => {
-  const items = (await get<{ items: Tier[] }>('/api/hang-thanh-vien'))?.items;
-  return items && items.length ? items : null;
-};
 export const getPromotions = async () => (await get<{ items: Promotion[] }>('/api/khuyen-mai'))?.items ?? null;
 
 /** Metadata của trang theo `pages[].seo` trong DB; thiếu thì dùng tiêu đề cố định của trang. */
